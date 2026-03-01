@@ -25,17 +25,19 @@ POST /simulacoes
 
 Exemplo de requisição:
 
-{
-    "valorDesejado": 10000,
-    "prazo": 12
-}
+    {
+        "clienteId": 2,
+        "valor": 10000,
+        "prazoMeses": 13,
+        "tipoProduto": "LCI"
+    }
 
 Resposta:
 
-{
-    "valorFinal": 11268.25,
-    "produto": "CDB Premium"
-}
+    {
+        "valorFinal": 11268.25,
+        "produto": "CDB Premium"
+    }
 
 ## Executa o projeto
 
