@@ -53,11 +53,11 @@ Resposta:
 
 No Bash
 
-- mvnw quarkus:dev
+    mvnw quarkus:dev
 
 No CMD do Windows
 
-- mvnw.cmd quarkus:dev
+    mvnw.cmd quarkus:dev
 
 A API ficara disponível em:
 
@@ -72,15 +72,15 @@ Para executar os testes e gerar o relatório
 
 No Bash
 
-- mvnw test
+    mvnw test
 
 No CMD do Windows
 
-- mvnw.cmd test
+    mvnw.cmd test
 
 O relatório ficará disponível em:
 
-- target/jacoco-report/index.html
+    target/jacoco-report/index.html
 
 
 ## Executar no Docker
@@ -89,14 +89,14 @@ Antes de usar o Docker, gere o build
 
 No CMD
 
-- mvnw clean package
+    mvnw clean package
 
 Com Docker Desktop ligado, para fazer criar a imagem, no terminal digite:
 
-- docker build -t simulador-investimentos .
+    docker build -t simulador-investimentos .
 
 Para rodar digite:
 
-- docker run -p 8080:8080 simulador-investimentos
+    docker run -p 8080:8080 simulador-investimentos
 
  
