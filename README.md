@@ -35,8 +35,18 @@ Exemplo de requisição:
 Resposta:
 
     {
-        "valorFinal": 11268.25,
-        "produto": "CDB Premium"
+        "produtoValidado": {
+            "id": 2,
+            "nome": "LCI Caixa 2027",
+            "tipo": "LCI",
+            "rentabilidade": 0.1,
+            "risco": "Baixo"
+        },
+        "resultadoSimulacao": {
+            "valorFinal": 11139.19,
+            "prazoMeses": 13
+        },
+        "dataSimulacao": "2026-03-01T10:20:59.9250738"
     }
 
 ## Executa o projeto
