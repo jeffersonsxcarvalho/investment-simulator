@@ -15,9 +15,13 @@ import jakarta.ws.rs.WebApplicationException;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import org.jboss.logging.Logger;
 
 @ApplicationScoped
 public class SimulacaoService {
+
+    // Bonus Logs estruturados
+    private static final Logger LOG = Logger.getLogger(SimulacaoService.class);
 
     @Inject
     ProdutoRepository produtoRepository;
@@ -42,14 +46,25 @@ public class SimulacaoService {
             throw new IllegalArgumentException("Prazo deve ser positivo");
         }
 
+        // Bonus Logs estruturados
+
+        LOG.infof(
+                "Nova simulacao recebida | clienteId=%s valor=%s prazo=%s",
+                request.clienteId,
+                request.valor,
+                request.prazoMeses
+        );
+
         // BUSCAR PRODUTO
 
         Produto produto = produtoRepository
                 .buscarProdutoElegivel(request.tipoProduto, request.valor, request.prazoMeses);
 
+
         if(produto == null) {
             throw new WebApplicationException("Não há produto elegível", 422);
         }
+
 
         // ENTIDADE SIMULAÇÃO
 
@@ -65,6 +80,12 @@ public class SimulacaoService {
         simulacao.rentabilidadeAplicada = produto.rentabilidadeAnual;
         simulacao.valorFinal = simulacao.calcularValorFinal(request.valor, request.prazoMeses, produto.rentabilidadeAnual);
         simulacao.dataSimulacao = LocalDateTime.now();
+
+        LOG.infof(
+                "Simulacao calculada | produto=%s valorFinal=%s",
+                produto.nome,
+                simulacao.valorFinal
+        );
 
         // PERSISTIR SIMULAÇÃO NO BANCO DE DADOS
 
@@ -85,12 +106,19 @@ public class SimulacaoService {
         resultado.valorFinal = simulacao.valorFinal;
         resultado.prazoMeses = request.prazoMeses;
 
+
+
         // CRIAR RESPOSTA
 
         SimulacaoResponseDTO response = new SimulacaoResponseDTO();
         response.produtoValidado = produtoDTO;
         response.resultadoSimulacao = resultado;
         response.dataSimulacao = LocalDateTime.now();
+
+        LOG.infof(
+                "Simulacao persistida | simulacaoId=%s",
+                simulacao.id
+        );
 
         return response;
 
