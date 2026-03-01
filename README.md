@@ -18,39 +18,6 @@ como produção temática para processo seletivo interno desenvolvedor backend J
 - Persistência do histórico de simulações
 - Consulta de simulações realizadas
 
-## Estrutura
-
-src
-├── main
-│   └── java
-│        └── br.com.backendjava
-│             ├── dto
-│             │    ├── ProdutoDTO
-│             │    ├── ResultadoSimulacaoDTO
-│             │    ├── SimulacaoRequestDTO
-│             │    └── SimulacaoResponseDTO        
-│             │
-│             ├── entity
-│             │    ├── Produto
-│             │    └── Simulacao
-│             │
-│             ├── repository
-│             │    ├── ProdutoRepositry
-│             │    └── SimulacaoRepository
-│             │
-│             ├── resource
-│             │    ├── ProdutoResource
-│             │    └── SimulacaoResource
-│             │
-│             └── service
-│                  └── SimulacaoService
-│
-└── test            
-      └── java
-            └── br.com.backendjava
-                 ├── SimulacaoResourceTest
-                 └── SimulacaoServiceTest
-
 
 ## Endpoint principal
 
